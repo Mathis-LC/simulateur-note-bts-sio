@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de moyenne BTS SIO</title>
+<meta name="description" content="Calcule ta moyenne et tes points au BTS SIO, épreuves facultatives comprises.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+<link rel="stylesheet" href="./static/styles/style.css">
+</head>
+<body>
+<main class="section">
+  <h1 class="title is-3">Calculateur de moyenne BTS SIO</h1>
+  <p class="subtitle is-6">Saisis tes notes sur 20. Retire les matières qui ne te concernent pas : leur coefficient sort alors du calcul.</p>
+
+  <div class="tabs is-toggle is-fullwidth">
+    <ul>
+      <li class="is-active"><a href="#" role="button" data-option="slam">SLAM</a></li>
+      <li><a href="#" role="button" data-option="sisr">SISR</a></li>
+    </ul>
+  </div>
+  <div id="subjects"></div>
+
+  <div class="box mt-5">
+    <div class="field">
+      <button type="button" class="button is-link is-outlined is-fullwidth" id="roundNotes" aria-pressed="false">Arrondir toutes les notes</button>
+      <p class="help">Chaque note passe au point entier supérieur pour le calcul. Les notes saisies ne sont pas effacées.</p>
+    </div>
+    <div class="field">
+      <label class="checkbox"><input type="checkbox" id="editCoefs"> Modifier les coefficients</label>
+    </div>
+    <div class="buttons">
+      <button type="button" class="button" id="defaultCoefs">Coefficients d'origine</button>
+      <button type="button" class="button is-danger is-outlined" id="reset">Réinitialiser</button>
+    </div>
+  </div>
+</main>
+
+<footer id="result" aria-live="polite">
+  <div>
+    <div class="is-flex is-justify-content-space-between is-align-items-baseline is-flex-wrap-wrap">
+      <span><strong id="average" class="is-size-2">–</strong> / 20</span>
+      <strong id="total">– points</strong>
+    </div>
+    <p id="detail" class="is-size-7 has-text-grey"></p>
+    <p id="verdict" class="has-text-weight-semibold"></p>
+  </div>
+</footer>
+<script src="./static/scripts/script.js"></script>
+</body>
+</html>
